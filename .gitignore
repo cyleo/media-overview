@@ -1,0 +1,49 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Databases & local storage
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*-wal
+*-shm
+backend/database.db
+backend/uploads/
+uploads/
+
+# Next.js
+frontend/.next/
+frontend/out/
+.turbo/
+
+# Misc & IDE
+.DS_Store
+*.pem
+.env*
+!.env.example
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.vscode/
+.idea/
+

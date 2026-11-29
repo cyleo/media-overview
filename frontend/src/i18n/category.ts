@@ -1,0 +1,63 @@
+/** Texts of the category screen and its filter bar. Keep en and nl in the same shape; nl is checked against en. */
+const en = {
+  searchPlaceholder: "Search your collection...",
+  searchLabel: "Search this category",
+  allPlatforms: "All Platforms",
+  allStores: "All Stores",
+  copyAny: "Physical & digital",
+  anyPrice: "Any price",
+  withPrice: "With price",
+  withoutPrice: "Without price",
+  filterPlatform: "Filter by platform",
+  filterCopy: "Filter by copy",
+  filterStore: "Filter by store",
+  filterPrice: "Filter by price",
+  sortBy: "Sort by",
+  itemsSpent: (count: string, money: string) => `${count} · ${money} spent`,
+  nothingMatches: "Nothing matches this search.",
+  noneYet: (category: string) => `No ${category} yet. Add one with the + button.`,
+  sorts: {
+    recent: "Recently added",
+    "title-asc": "Title A–Z",
+    "title-desc": "Title Z–A",
+    platform: "Platform",
+    "price-desc": "Price: high to low",
+    "price-asc": "Price: low to high",
+    year: "Release year: newest",
+    purchased: "Purchase date: newest",
+    rating: "Rating: highest",
+  } as Record<string, string>,
+};
+
+const nl: typeof en = {
+  searchPlaceholder: "Zoek in je collectie...",
+  searchLabel: "Zoek in deze categorie",
+  allPlatforms: "Alle platforms",
+  allStores: "Alle winkels",
+  copyAny: "Fysiek & digitaal",
+  anyPrice: "Elke prijs",
+  withPrice: "Met prijs",
+  withoutPrice: "Zonder prijs",
+  filterPlatform: "Filter op platform",
+  filterCopy: "Filter op uitvoering",
+  filterStore: "Filter op winkel",
+  filterPrice: "Filter op prijs",
+  sortBy: "Sorteren",
+  itemsSpent: (count, money) => `${count} · ${money} uitgegeven`,
+  nothingMatches: "Niets komt overeen met deze zoekopdracht.",
+  noneYet: (category) => `Nog geen ${category}. Voeg er een toe met de + knop.`,
+  sorts: {
+    recent: "Onlangs toegevoegd",
+    "title-asc": "Titel A–Z",
+    "title-desc": "Titel Z–A",
+    platform: "Platform",
+    "price-desc": "Prijs: hoog naar laag",
+    "price-asc": "Prijs: laag naar hoog",
+    year: "Uitgavejaar: nieuwste",
+    purchased: "Aankoopdatum: nieuwste",
+    rating: "Beoordeling: hoogste",
+  },
+};
+
+const category = { en, nl };
+export default category;

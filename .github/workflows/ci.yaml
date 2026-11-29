@@ -1,0 +1,47 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+      - name: Install dependencies and run tests
+        working-directory: ./backend
+        run: |
+          uv sync --extra test
+          uv run pytest tests/ -v
+      - name: Lint and format check
+        working-directory: ./backend
+        run: |
+          uvx ruff check .
+          uvx ruff format --check .
+
+  frontend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: npm ci
+      - name: TypeScript check
+        working-directory: ./frontend
+        run: npx tsc --noEmit
+      # No `npm run build`: layout.tsx loads fonts through next/font/google, which needs network at build time.
+      - name: Lint
+        working-directory: ./frontend
+        run: npm run lint
