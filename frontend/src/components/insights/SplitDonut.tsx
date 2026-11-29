@@ -48,7 +48,8 @@ export function SplitDonut({ data, color, money, canDrill, onDrill, className }:
       {rows.length === 0 ? (
         <p className="py-10 text-center text-sm text-foreground/50">{t.noPriced}</p>
       ) : (
-        <div className="flex flex-col sm:flex-row items-center gap-6">
+        <div className="flex flex-col 2xl:flex-row items-center gap-6">
+          {/* Legend under the donut: beside it, the card (2 of 5 columns) left the names no room (2026-11-29). */}
           <div className="relative w-52 h-52 flex-shrink-0">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>

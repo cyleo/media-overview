@@ -6,6 +6,20 @@ fetches covers, and keeps purchase prices so you see what the collection cost.
 
 Built for one household on a home server. Single user, no accounts: see [Access](#access).
 
+![Dashboard](docs/screenshots/dashboard.webp)
+
+## Screenshots
+
+The screenshots use a made-up demo collection.
+
+| Insights | Drill down (Games, by platform) |
+|---|---|
+| ![Insights: spend per category and per year](docs/screenshots/insights.webp) | ![Insights after clicking Games](docs/screenshots/insights-drilldown.webp) |
+| **Category page with filters and sorting** | **Item details** |
+| ![Games sorted by price](docs/screenshots/category.webp) | ![Item details with score and synopsis](docs/screenshots/item.webp) |
+| **Dutch interface, light theme** | **Phone** |
+| ![Dashboard in Dutch](docs/screenshots/dashboard-nl-light.webp) | <img src="docs/screenshots/mobile.webp" alt="Games on a phone" width="260"> |
+
 ## Features
 
 - **Snap a shelf.** One photo can contain one item or twenty. A vision model reads every cover or spine,
