@@ -91,6 +91,9 @@ Open `http://<host>:3000`. Then, under **Settings**:
 
 API keys are write-only: once saved, the app only shows `••••` plus the last four characters.
 
+The backend runs as uid 1000. Using a bind mount instead of the named volumes? Make it writable first:
+`chown -R 1000:1000 <dir>`.
+
 ## Access
 
 There are no user accounts, so anyone who can reach the app can change or delete your collection.
@@ -159,7 +162,7 @@ uvx ruff check . && uvx ruff format --check .
 cd frontend
 npm install
 INTERNAL_API_URL=http://localhost:8000 npm run dev   # proxies /api to the backend
-npm run lint && npx tsc --noEmit
+npm test && npm run lint && npx tsc --noEmit
 ```
 
 Database migrations (Alembic) run automatically when the backend starts. The architecture and the

@@ -19,11 +19,16 @@ RUN uv sync --no-cache --frozen
 # Copy application source
 COPY . .
 
-# Ensure uploads directory exists
-RUN mkdir -p /app/uploads
+# Run as an unprivileged user. Docker gives new named volumes the owner of these directories; a bind mount
+# must be writable for uid 1000 (`chown -R 1000:1000 <dir>`).
+RUN useradd --system --uid 1000 --no-create-home app \
+    && mkdir -p /app/uploads /app/data \
+    && chown app:app /app/uploads /app/data
+USER app
 
 EXPOSE 8000
 
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:$PATH"
 
-CMD ["uv", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+# uvicorn straight from the venv: `uv run` would try to sync (write) the venv as this user.
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

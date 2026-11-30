@@ -5,27 +5,18 @@ import { AlertCircle, RefreshCw } from "lucide-react";
 import { fetchApi, errorMessage } from "@/lib/api";
 import { useT, useLocale } from "@/lib/i18n";
 import { CATEGORIES, toCard } from "@/lib/media";
+import { Copy, Filters, NO_FILTERS, applyPatch, canDrill as canDrillKey, drillPatch } from "@/lib/drill";
 import { MediaInsights, MediaItem } from "@/types/media";
 import { MediaItemProps } from "@/components/MediaCard";
 import { ItemModal } from "@/components/ItemModal";
 import { FilterPanel, inputClass } from "@/components/ui";
 import { useCurrency, useSettingsStore } from "@/store/settingsStore";
-import { CHART_CSS, Segmented, isOtherKey, moneyFormatter, seriesColors, useKeyLabel } from "@/components/insights/chartTheme";
+import { CHART_CSS, Segmented, moneyFormatter, seriesColors, useKeyLabel } from "@/components/insights/chartTheme";
 import { DrillTrail, TrailChip } from "@/components/insights/DrillTrail";
 import { SplitDonut } from "@/components/insights/SplitDonut";
 import { TimelineChart } from "@/components/insights/TimelineChart";
 import { CopySplit, TopStores } from "@/components/insights/StoresAndCopy";
 import { TopItems } from "@/components/insights/TopItems";
-
-type Copy = "" | "physical" | "digital";
-interface Filters {
-  mediaType: string;
-  platform: string;
-  store: string;
-  year: string;
-  copy: Copy;
-}
-const NO_FILTERS: Filters = { mediaType: "", platform: "", store: "", year: "", copy: "" };
 
 export default function InsightsPage() {
   const t = useT("insights");
@@ -40,9 +31,7 @@ export default function InsightsPage() {
   const [selected, setSelected] = useState<MediaItemProps | null>(null);
   const collectionVersion = useSettingsStore((s) => s.collectionVersion);
   const storeCurrency = useCurrency();
-  // A platform belongs to a category: changing the category drops it.
-  const set = (patch: Partial<Filters>) =>
-    setFilters((f) => ({ ...f, ...(patch.mediaType !== undefined && patch.mediaType !== f.mediaType ? { platform: "" } : {}), ...patch }));
+  const set = (patch: Partial<Filters>) => setFilters((f) => applyPatch(f, patch));
 
   const request = `${filters.mediaType}|${filters.platform}|${filters.store}|${filters.year}|${filters.copy}|${reload}|${collectionVersion}`;
   const isFetching = answered !== request;
@@ -74,11 +63,10 @@ export default function InsightsPage() {
     const ys = (data?.years ?? []).map(String);
     return filters.year && !ys.includes(filters.year) ? [...ys, filters.year].sort() : ys;
   }, [data, filters.year]);
-  const canDrill = (key: string) =>
-    !isOtherKey(key) && (data?.split_by !== "media_type" || CATEGORIES.some((c) => c.mediaType === key));
+  const canDrill = (key: string) => canDrillKey(data?.split_by, key, CATEGORIES.map((c) => c.mediaType));
   const drill = (key: string) => {
-    const by = data?.split_by;
-    if (by) set(by === "media_type" ? { mediaType: key } : { [by]: key });
+    const patch = drillPatch(data?.split_by, key);
+    if (patch) set(patch);
   };
   const all: (TrailChip & { on: string })[] = [
     { id: "mediaType", label: label(filters.mediaType), on: filters.mediaType, clear: { mediaType: "", platform: "" } },

@@ -34,7 +34,8 @@ export function categoryColor(mediaType: string | null | undefined): string | nu
 
 /** Platform / format colour; falls back to the category, null when nothing fits. */
 export function platformColor(platform: string | null | undefined, category?: string | null): string | null {
-  const p = (platform ?? "").toLowerCase().trim();
+  // "PlayStation 5" -> "ps5", so the spelled-out names get their generation's colour too.
+  const p = (platform ?? "").toLowerCase().trim().replace(/^playstation\s?/, "ps");
   if (p) {
     // PlayStation: "ps…" at the start only, so "Physical" never matches.
     if (/^ps\s?vita|^psp|vita/.test(p)) return C.blue300;

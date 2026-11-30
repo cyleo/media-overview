@@ -68,8 +68,16 @@ default `http://media-overview-backend:8000`), so the backend needs no public po
 
 ```bash
 cd backend && uv run --with pytest pytest -q && uvx ruff check . && uvx ruff format --check .
-cd frontend && npx tsc --noEmit -p . && npm run lint && npm run build
+cd frontend && npm test && npx tsc --noEmit -p . && npm run lint && npm run build
 ```
 
-Tests use in-memory SQLite and mock every external HTTP call (`httpx.MockTransport`); add one per new
-lookup or matching rule.
+- Backend tests use in-memory SQLite and mock every external HTTP call (`httpx.MockTransport`); add one per
+  new lookup or matching rule.
+- Frontend tests (Vitest, `src/**/*.test.ts`) cover pure logic only: sorting, colours, the Insights drill-down.
+  Logic that needs a test goes in `src/lib/`, not inside a component.
+- `npm run build` needs network (it downloads the Google fonts) and the native Tailwind binary for this
+  machine. "Cannot find native binding" from `@tailwindcss/oxide` means `node_modules` was installed elsewhere
+  or by an old npm: run `npm ci`, not a manual install. CI skips the build; the Docker image build runs it.
+- The backend image runs as uid 1000 (`app`). A bind mount for `/app/data` or `/app/uploads` must be
+  writable for that uid; named volumes get it automatically. Start commands use the venv directly
+  (`/app/.venv/bin/...`), not `uv run`, which tries to write the venv.
